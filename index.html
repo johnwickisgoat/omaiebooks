@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OMAI Books | Premium Digital Book Store</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+      :root {
+        --bg: #07111f;
+        --panel: #101827;
+        --text: #f8fafc;
+        --muted: #cbd5e1;
+        --accent: #f59e0b;
+        --accent-2: #38bdf8;
+        --success: #22c55e;
+        --danger: #f43f5e;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: Inter, Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background: linear-gradient(135deg, #020617, #0f172a 45%, #111827);
+      }
+
+      .container {
+        width: min(1180px, 92%);
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 18px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        position: sticky;
+        top: 0;
+        backdrop-filter: blur(10px);
+        background: rgba(2, 6, 23, 0.75);
+        z-index: 10;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .brand {
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        margin-left: 16px;
+      }
+
+      .hero {
+        padding: 72px 0 36px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 30px;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        margin-bottom: 12px;
+        line-height: 1.15;
+      }
+
+      .hero p {
+        color: var(--muted);
+        font-size: 1.04rem;
+        line-height: 1.7;
+      }
+
+      .hero-card, .checkout-card, .about-card {
+        background: rgba(255,255,255,0.06);
+        border: 1px solid rgba(255,255,255,0.12);
+        padding: 22px;
+        border-radius: 18px;
+        backdrop-filter: blur(8px);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 18px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+        margin-top: 10px;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-primary { background: var(--accent); color: #111; }
+      .btn-secondary { background: transparent; border: 1px solid var(--accent-2); color: var(--text); margin-left: 8px; }
+
+      .pricing {
+        padding: 24px 0 40px;
+      }
+
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 18px;
+      }
+
+      .plan {
+        background: var(--panel);
+        border-radius: 16px;
+        padding: 20px;
+        border: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .plan h3 { margin: 0 0 8px; }
+      .price { font-size: 2rem; font-weight: 800; margin: 10px 0; }
+      .plan ul { padding-left: 18px; color: var(--muted); line-height: 1.7; }
+      .buy-btn { margin-top: 10px; width: 100%; text-align: center; background: var(--success); color: white; }
+
+      .checkout-section {
+        padding: 20px 0 50px;
+      }
+
+      .checkout-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 22px;
+      }
+
+      .checkout-card form {
+        display: grid;
+        gap: 12px;
+      }
+
+      .checkout-card input, .checkout-card select, .checkout-card textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.12);
+        background: rgba(255,255,255,0.04);
+        color: var(--text);
+      }
+
+      .checkout-card select {
+        color: #111;
+        background: #fff;
+      }
+
+      .checkout-card select option {
+        color: #111;
+        background: #fff;
+      }
+
+      .checkout-card textarea { min-height: 90px; resize: vertical; }
+
+      .summary-box { margin-top: 10px; background: rgba(255,255,255,0.04); padding: 14px; border-radius: 12px; }
+      .status { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.95rem; }
+      .status.success { background: rgba(34, 197, 94, 0.16); color: #bbf7d0; }
+      .status.error { background: rgba(244, 63, 94, 0.16); color: #fecdd3; }
+
+      .about-section { padding: 10px 0 40px; }
+      footer { padding: 24px 0 40px; color: var(--muted); text-align: center; }
+
+      @media (max-width: 980px) {
+        .hero { grid-template-columns: 1fr; }
+        .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+        .checkout-grid { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 560px) {
+        .pricing-grid { grid-template-columns: 1fr; }
+        .nav-links { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <div class="brand">OMAI Books</div>
+          <div class="nav-links">
+            <a href="#books">Books</a>
+            <a href="#about">About</a>
+            <a href="#checkout">Checkout</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="container hero">
+        <div>
+          <h1>Premium book selling, made simple and professional.</h1>
+          <p>Launch a modern digital bookstore with lifetime access, customer-friendly checkout, and polished pricing for every reader. Choose from bundles designed for beginners, learners, and serious book lovers.</p>
+          <a class="btn btn-primary" href="#books">Explore Plans</a>
+          <a class="btn btn-secondary" href="#about">Why BookHive</a>
+        </div>
+        <div class="hero-card">
+          <h3>Why customers trust OMAI Books</h3>
+          <p>Fast checkout, secure payments, and a premium experience from first click to delivery.</p>
+          <ul>
+            <li>Instant access to your books</li>
+            <li>Personalized reading recommendations</li>
+            <li>Secure Razorpay-powered payments</li>
+            <li>Clean customer checkout flow</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="container pricing" id="books">
+        <h2 class="section-title">Choose a Book Plan</h2>
+        <div class="pricing-grid">
+          <div class="plan">
+            <h3>Starter</h3>
+            <div class="price">₹199</div>
+            <ul>
+              <li>1 beginner book</li>
+              <li>Basic reading guide</li>
+              <li>Delivered by email</li>
+            </ul>
+            <button class="btn buy-btn" data-plan="starter" data-title="Starter" data-price="199">Buy Now</button>
+          </div>
+
+          <div class="plan">
+            <h3>Learning Pack</h3>
+            <div class="price">₹299</div>
+            <ul>
+              <li>2 premium books</li>
+              <li>Bonus worksheets</li>
+              <li>Delivered by email</li>
+            </ul>
+            <button class="btn buy-btn" data-plan="learning" data-title="Learning Pack" data-price="299">Buy Now</button>
+          </div>
+
+          <div class="plan">
+            <h3>Pro Reader</h3>
+            <div class="price">₹249</div>
+            <ul>
+              <li>3 curated books</li>
+              <li>Exclusive notes</li>
+              <li>Delivered by email</li>
+            </ul>
+            <button class="btn buy-btn" data-plan="pro" data-title="Pro Reader" data-price="249">Buy Now</button>
+          </div>
+
+          <div class="plan">
+            <h3>Elite Library</h3>
+            <div class="price">₹1199</div>
+            <ul>
+              <li>10 premium books</li>
+              <li>VIP community access</li>
+              <li>Delivered by email</li>
+            </ul>
+            <button class="btn buy-btn" data-plan="elite" data-title="Elite Library" data-price="1199">Buy Now</button>
+          </div>
+
+          <div class="plan">
+            <h3>Master Bundle</h3>
+            <div class="price">₹2199</div>
+            <ul>
+              <li>20+ complete books</li>
+              <li>All future editions</li>
+              <li>Delivered by email</li>
+            </ul>
+            <button class="btn buy-btn" data-plan="master" data-title="Master Bundle" data-price="2199">Buy Now</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="container checkout-section" id="checkout">
+        <h2 class="section-title">Customer Checkout</h2>
+        <div class="checkout-grid">
+          <div class="checkout-card">
+            <h3>Selected Plan</h3>
+            <div class="summary-box">
+              <strong id="selected-plan">Starter</strong><br />
+              <span id="selected-price">₹199</span>
+            </div>
+            <div class="summary-box">
+              <p>Includes secure payment, instant access, and premium support.</p>
+            </div>
+          </div>
+
+          <div class="checkout-card">
+            <form id="checkout-form">
+              <input type="text" id="customer-name" name="name" placeholder="Full Name" required />
+              <input type="email" id="customer-email" name="email" placeholder="Email Address" required />
+              <input type="text" id="customer-phone" name="phone" placeholder="Phone Number" required inputmode="numeric" autocomplete="tel" />
+              <select id="plan-select" name="plan">
+                <option value="starter">Starter — ₹199</option>
+                <option value="learning">Learning Pack — ₹299</option>
+                <option value="pro">Pro Reader — ₹249</option>
+                <option value="elite">Elite Library — ₹1199</option>
+                <option value="master">Master Bundle — ₹2199</option>
+              </select>
+              <textarea id="customer-notes" name="notes" placeholder="Any notes for the order?"></textarea>
+              <button class="btn btn-primary" type="submit">Pay to unlock books</button>
+            </form>            <div class="summary-box" style="margin-top: 12px;">
+              <strong>Order delivery:</strong> You will receive order confirmation to your email right away, and the digital book link will be sent after payment is completed.
+            </div>            <div id="payment-status" class="status" style="display:none"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container about-section" id="about">
+        <div class="about-card">
+          <h3>Professional storefront features</h3>
+          <p>OMAI Books is designed for businesses that want a polished digital book-selling experience with working checkout, secure Razorpay payments, and a clean customer journey from browsing to delivery. It helps you present your books professionally, make purchases effortless, and ensure every customer receives their digital copy smoothly and confidently.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="container">
+        <p>Contact: hello@omaibooks.com | Secure checkout powered by Razorpay</p>
+      </div>
+    </footer>
+
+    <script>
+      const planButtons = document.querySelectorAll('.buy-btn');
+      const planSelect = document.getElementById('plan-select');
+      const selectedPlanEl = document.getElementById('selected-plan');
+      const selectedPriceEl = document.getElementById('selected-price');
+      const checkoutForm = document.getElementById('checkout-form');
+      const paymentStatus = document.getElementById('payment-status');
+      const phoneInput = document.getElementById('customer-phone');
+
+      const plans = {
+        starter: { title: 'Starter', price: 199 },
+        learning: { title: 'Learning Pack', price: 299 },
+        pro: { title: 'Pro Reader', price: 249 },
+        elite: { title: 'Elite Library', price: 1199 },
+        master: { title: 'Master Bundle', price: 2199 }
+      };
+
+      let currentPlan = 'starter';
+
+      function updateSelectedPlan(planKey) {
+        currentPlan = planKey;
+        const plan = plans[planKey];
+        selectedPlanEl.textContent = plan.title;
+        selectedPriceEl.textContent = `₹${plan.price}`;
+        planSelect.value = planKey;
+      }
+
+      planButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          updateSelectedPlan(button.dataset.plan);
+          document.getElementById('checkout').scrollIntoView({ behavior: 'smooth' });
+          document.getElementById('customer-name').focus();
+        });
+      });
+
+      planSelect.addEventListener('change', (event) => {
+        updateSelectedPlan(event.target.value);
+      });
+
+      phoneInput.addEventListener('input', function () {
+        let value = phoneInput.value.replace(/[^0-9]/g, '');
+        if (!value.startsWith('91')) {
+          value = '91' + value.replace(/^0+/, '');
+        }
+        if (value.length > 12) {
+          value = value.slice(0, 12);
+        }
+        phoneInput.value = '+' + value;
+      });
+
+      checkoutForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const name = document.getElementById('customer-name').value.trim();
+        const email = document.getElementById('customer-email').value.trim();
+        const phone = document.getElementById('customer-phone').value.trim();
+        const notes = document.getElementById('customer-notes').value.trim();
+        const phonePattern = /^\+91[6-9]\d{9}$/;
+
+        if (!name || !email || !phone) {
+          showStatus('Please fill in your name, email and phone number.', 'error');
+          return;
+        }
+
+        if (!phonePattern.test(phone)) {
+          showStatus('Phone number must start with +91 and contain 10 digits after it, starting with 6, 7, 8, or 9.', 'error');
+          return;
+        }
+
+        const plan = plans[currentPlan];
+        const amount = plan.price * 100;
+
+        const options = {
+          key: 'rzp_test_T5nVDDnV9UzSlH',
+          amount: amount,
+          currency: 'INR',
+          name: 'OMAI Books',
+          description: `${plan.title} Book Purchase`,
+          image: 'https://razorpay.com/favicon.png',
+          handler: function (response) {
+            showStatus(`Payment successful! Your digital book will be sent to your email within 24 hours. Payment ID: ${response.razorpay_payment_id}`, 'success');
+            checkoutForm.reset();
+            updateSelectedPlan('starter');
+          },
+          prefill: {
+            name: name,
+            email: email,
+            contact: phone
+          },
+          notes: {
+            plan: plan.title,
+            customer_notes: notes
+          },
+          theme: {
+            color: '#f59e0b'
+          },
+          modal: {
+            ondismiss: function () {
+              showStatus('Checkout was closed before payment was completed.', 'error');
+            }
+          }
+        };
+
+        const rzp = new Razorpay(options);
+        rzp.open();
+      });
+
+      function showStatus(message, type) {
+        paymentStatus.textContent = message;
+        paymentStatus.className = `status ${type}`;
+        paymentStatus.style.display = 'block';
+      }
+
+      updateSelectedPlan('starter');
+    </script>
+  </body>
+</html>
